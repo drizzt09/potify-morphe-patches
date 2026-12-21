@@ -84,14 +84,29 @@ val spotifyBrandingPatch = resourcePatch(
             val application = manifest.getElementsByTagName("application").item(0) as? Element
                 ?: error("Potify manifest has no application element")
             application.setAttributeNS(ANDROID_NAMESPACE, "android:label", APP_NAME)
+            application.setAttributeNS(ANDROID_NAMESPACE, "android:icon", "@mipmap/ic_launcher_spotify")
+            application.setAttributeNS(ANDROID_NAMESPACE, "android:roundIcon", "@mipmap/ic_launcher_spotify")
 
-            listOf("activity", "activity-alias").forEach { tag ->
-                val elements = manifest.getElementsByTagName(tag)
-                (0 until elements.length)
-                    .mapNotNull { elements.item(it) as? Element }
-                    .filter { it.hasAttributeNS(ANDROID_NAMESPACE, "label") }
-                    .forEach { it.setAttributeNS(ANDROID_NAMESPACE, "android:label", APP_NAME) }
-            }
+            val aliases = manifest.getElementsByTagName("activity-alias")
+            (0 until aliases.length)
+                .mapNotNull { aliases.item(it) as? Element }
+                .forEach { alias ->
+                    val aliasName = alias.getAttributeNS(ANDROID_NAMESPACE, "name")
+                        .ifBlank { alias.getAttribute("android:name") }
+                    if (alias.hasAttributeNS(ANDROID_NAMESPACE, "label") || alias.hasAttribute("android:label")) {
+                        alias.setAttributeNS(ANDROID_NAMESPACE, "android:label", APP_NAME)
+                    }
+                    when {
+                        aliasName.endsWith(".LauncherSpotify") -> {
+                            alias.setAttributeNS(ANDROID_NAMESPACE, "android:enabled", "true")
+                            alias.setAttributeNS(ANDROID_NAMESPACE, "android:icon", "@mipmap/ic_launcher_spotify")
+                            alias.setAttributeNS(ANDROID_NAMESPACE, "android:roundIcon", "@mipmap/ic_launcher_spotify")
+                        }
+                        aliasName.endsWith(".LauncherChristmas") -> {
+                            alias.setAttributeNS(ANDROID_NAMESPACE, "android:enabled", "false")
+                        }
+                    }
+                }
         }
 
         // Update app_name and restart prompt in strings.xml
@@ -123,5 +138,21 @@ val spotifyBrandingPatch = resourcePatch(
         replaceIfExists("res/drawable/ic_launcher_foreground.xml", spotifyForeground)
         replaceIfExists("res/drawable/ic_launcher_monochrome.xml", spotifyMonochrome)
         replaceIfExists("res/drawable/splash_icon.xml", spotifyForeground)
+
+        // Point Christmas alias mipmap directly at the replaced Spotify adaptive icon layers
+        val spotifyAdaptiveIcon = """
+            <?xml version="1.0" encoding="utf-8"?>
+            <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+                <background android:drawable="@drawable/ic_launcher_background" />
+                <foreground android:drawable="@drawable/ic_launcher_foreground" />
+                <monochrome android:drawable="@drawable/ic_launcher_monochrome" />
+            </adaptive-icon>
+        """.trimIndent()
+        listOf(
+            "res/mipmap-anydpi-v26/ic_launcher_christmas.xml",
+            "res/mipmap-anydpi/ic_launcher_christmas.xml",
+            "res/mipmap-anydpi-v26/ic_launcher_spotify.xml",
+            "res/mipmap-anydpi/ic_launcher_spotify.xml",
+        ).forEach { replaceIfExists(it, spotifyAdaptiveIcon) }
     }
 }
