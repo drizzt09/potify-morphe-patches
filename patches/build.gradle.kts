@@ -1,13 +1,13 @@
-group = "app.quackify.patches"
+group = "app.potify.patches"
 
 patches {
     about {
-        name = "Quackify Morphe Patches"
-        description = "Community patches for Quackify: Spotify branding (app name and icons)."
-        source = "https://github.com/23fpsz/Quackify"
-        author = "Quackify Morphe Patches contributors"
-        contact = "https://github.com/23fpsz/Quackify/issues"
-        website = "https://github.com/23fpsz/Quackify"
+        name = "Potify Morphe Patches"
+        description = "Morphe patches for Potify: Spotify branding (app name and icons)."
+        source = "https://github.com/amorish/Potify"
+        author = "drizzt09"
+        contact = "https://github.com/drizzt09/potify-morphe-patches/issues"
+        website = "https://github.com/drizzt09/potify-morphe-patches"
         license = "GPLv3"
     }
 }

@@ -4,16 +4,16 @@
   "patches": [
     {
       "name": "Spotify branding",
-      "description": "Renames Quackify to Spotify and replaces the launcher (both icon choices, plus the Android 13+ themed icon), splash, widget and notification icons with the Spotify mark.",
+      "description": "Renames Potify to Spotify and replaces the default launcher, monochrome (themed), and splash icons with the Spotify mark.",
       "default": true,
       "category": null,
       "compatiblePackages": [
         {
-          "packageName": "com.quackify.app",
-          "name": "Quackify",
+          "packageName": "app.potify.dev",
+          "name": "Potify",
           "description": null,
           "apkFileType": "APK",
-          "appIconColor": "#FF9F1A",
+          "appIconColor": "#1DB954",
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
@@ -27,11 +27,11 @@
           ]
         },
         {
-          "packageName": "com.spotify.music",
-          "name": "Quackify (Spotify package)",
+          "packageName": "app.potify.local",
+          "name": "Potify (Local test)",
           "description": null,
           "apkFileType": "APK",
-          "appIconColor": "#FF9F1A",
+          "appIconColor": "#1DB954",
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
@@ -45,11 +45,11 @@
           ]
         },
         {
-          "packageName": "com.apple.android.music",
-          "name": "Quackify (Apple Music package)",
+          "packageName": "app.potify.automixlab",
+          "name": "Potify Mix Lab",
           "description": null,
           "apkFileType": "APK",
-          "appIconColor": "#FF9F1A",
+          "appIconColor": "#1DB954",
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
