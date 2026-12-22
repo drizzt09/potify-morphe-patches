@@ -102,8 +102,10 @@ val spotifyBrandingPatch = resourcePatch(
                             alias.setAttributeNS(ANDROID_NAMESPACE, "android:icon", "@mipmap/ic_launcher_spotify")
                             alias.setAttributeNS(ANDROID_NAMESPACE, "android:roundIcon", "@mipmap/ic_launcher_spotify")
                         }
-                        aliasName.endsWith(".LauncherChristmas") -> {
+                        aliasName.contains(".Launcher") -> {
                             alias.setAttributeNS(ANDROID_NAMESPACE, "android:enabled", "false")
+                            alias.setAttributeNS(ANDROID_NAMESPACE, "android:icon", "@mipmap/ic_launcher_spotify")
+                            alias.setAttributeNS(ANDROID_NAMESPACE, "android:roundIcon", "@mipmap/ic_launcher_spotify")
                         }
                     }
                 }
@@ -149,6 +151,12 @@ val spotifyBrandingPatch = resourcePatch(
             </adaptive-icon>
         """.trimIndent()
         listOf(
+            "res/mipmap-anydpi-v26/ic_launcher.xml",
+            "res/mipmap-anydpi/ic_launcher.xml",
+            "res/mipmap-anydpi-v26/ic_launcher_round.xml",
+            "res/mipmap-anydpi/ic_launcher_round.xml",
+            "res/mipmap-anydpi-v26/ic_launcher_green.xml",
+            "res/mipmap-anydpi/ic_launcher_green.xml",
             "res/mipmap-anydpi-v26/ic_launcher_christmas.xml",
             "res/mipmap-anydpi/ic_launcher_christmas.xml",
             "res/mipmap-anydpi-v26/ic_launcher_spotify.xml",
