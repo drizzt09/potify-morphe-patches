@@ -152,15 +152,19 @@ val spotifyBrandingPatch = resourcePatch(
         """.trimIndent()
         listOf(
             "res/mipmap-anydpi-v26/ic_launcher.xml",
-            "res/mipmap-anydpi/ic_launcher.xml",
             "res/mipmap-anydpi-v26/ic_launcher_round.xml",
-            "res/mipmap-anydpi/ic_launcher_round.xml",
-            "res/mipmap-anydpi-v26/ic_launcher_green.xml",
-            "res/mipmap-anydpi/ic_launcher_green.xml",
-            "res/mipmap-anydpi-v26/ic_launcher_christmas.xml",
-            "res/mipmap-anydpi/ic_launcher_christmas.xml",
             "res/mipmap-anydpi-v26/ic_launcher_spotify.xml",
-            "res/mipmap-anydpi/ic_launcher_spotify.xml",
+            "res/mipmap-anydpi-v26/ic_launcher_christmas.xml",
+            "res/mipmap-anydpi-v26/ic_launcher_og.xml",
+            "res/mipmap-anydpi-v26/ic_launcher_minimalistic.xml",
+            "res/mipmap-anydpi-v26/ic_launcher_apple_music.xml",
+            "res/mipmap-anydpi-v26/ic_launcher_blue.xml",
+            "res/mipmap-anydpi-v26/ic_launcher_dune.xml",
+            "res/mipmap-anydpi-v26/ic_launcher_gta_vi.xml",
+            "res/mipmap-anydpi-v26/ic_launcher_orange.xml",
+            "res/mipmap-anydpi-v26/ic_launcher_pink.xml",
+            "res/mipmap-anydpi-v26/ic_launcher_purple.xml",
+        
         ).forEach { replaceIfExists(it, spotifyAdaptiveIcon) }
     }
 }
