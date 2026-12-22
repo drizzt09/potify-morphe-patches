@@ -6,6 +6,15 @@ import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.resourcePatch
 import org.w3c.dom.Element
 
+private fun Element.androidAttr(name: String): String =
+    getAttributeNS(ANDROID_NAMESPACE, name)
+        .ifBlank { getAttribute("android:$name") }
+        .ifBlank { getAttribute(name) }
+
+private fun Element.setAndroidAttr(name: String, value: String) {
+    setAttributeNS(ANDROID_NAMESPACE, "android:$name", value)
+}
+
 private const val ANDROID_NAMESPACE = "http://schemas.android.com/apk/res/android"
 private const val APP_NAME = "Spotify"
 private const val ORIGINAL_NAME = "Potify"
@@ -91,21 +100,25 @@ val spotifyBrandingPatch = resourcePatch(
             (0 until aliases.length)
                 .mapNotNull { aliases.item(it) as? Element }
                 .forEach { alias ->
-                    val aliasName = alias.getAttributeNS(ANDROID_NAMESPACE, "name")
-                        .ifBlank { alias.getAttribute("android:name") }
-                    if (alias.hasAttributeNS(ANDROID_NAMESPACE, "label") || alias.hasAttribute("android:label")) {
-                        alias.setAttributeNS(ANDROID_NAMESPACE, "android:label", APP_NAME)
+                    val aliasName = alias.androidAttr("name")
+                    if (alias.hasAttributeNS(ANDROID_NAMESPACE, "label") ||
+                        alias.hasAttribute("android:label") ||
+                        alias.hasAttribute("label")
+                    ) {
+                        alias.setAndroidAttr("label", APP_NAME)
                     }
                     when {
                         aliasName.endsWith(".LauncherSpotify") -> {
-                            alias.setAttributeNS(ANDROID_NAMESPACE, "android:enabled", "true")
-                            alias.setAttributeNS(ANDROID_NAMESPACE, "android:icon", "@mipmap/ic_launcher_spotify")
-                            alias.setAttributeNS(ANDROID_NAMESPACE, "android:roundIcon", "@mipmap/ic_launcher_spotify")
+                            alias.setAndroidAttr("enabled", "true")
+                            alias.setAndroidAttr("icon", "@mipmap/ic_launcher_spotify")
+                            alias.setAndroidAttr("roundIcon", "@mipmap/ic_launcher_spotify")
+                            println("[SpotifyBrandingPatch] Enabled alias: $aliasName")
                         }
                         aliasName.contains(".Launcher") -> {
-                            alias.setAttributeNS(ANDROID_NAMESPACE, "android:enabled", "false")
-                            alias.setAttributeNS(ANDROID_NAMESPACE, "android:icon", "@mipmap/ic_launcher_spotify")
-                            alias.setAttributeNS(ANDROID_NAMESPACE, "android:roundIcon", "@mipmap/ic_launcher_spotify")
+                            alias.setAndroidAttr("enabled", "false")
+                            alias.setAndroidAttr("icon", "@mipmap/ic_launcher_spotify")
+                            alias.setAndroidAttr("roundIcon", "@mipmap/ic_launcher_spotify")
+                            println("[SpotifyBrandingPatch] Disabled alias: $aliasName")
                         }
                     }
                 }
@@ -158,6 +171,7 @@ val spotifyBrandingPatch = resourcePatch(
             "res/mipmap-anydpi-v26/ic_launcher_round.xml",
             "res/mipmap-anydpi-v26/ic_launcher_spotify.xml",
             "res/mipmap-anydpi-v26/ic_launcher_christmas.xml",
+            "res/mipmap-anydpi-v26/ic_launcher_green.xml",
             "res/mipmap-anydpi-v26/ic_launcher_og.xml",
             "res/mipmap-anydpi-v26/ic_launcher_minimalistic.xml",
             "res/mipmap-anydpi-v26/ic_launcher_apple_music.xml",
