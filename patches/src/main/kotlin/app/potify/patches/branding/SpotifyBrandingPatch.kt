@@ -132,6 +132,9 @@ val spotifyBrandingPatch = resourcePatch(
             val file = get(path)
             if (file.exists()) {
                 file.writeText(content)
+                println("[SpotifyBrandingPatch] Replaced: $path")
+            } else {
+                println("[SpotifyBrandingPatch] Missing (skipped): $path")
             }
         }
 
